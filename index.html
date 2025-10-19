@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planejamento Financeiro — Controle Pessoal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Planejamento Financeiro — Controle Pessoal</h1>
+      <div class="top-controls">
+        <button class="btn ghost" id="resetBtn">Redefinir</button>
+        <button class="btn" id="exportBtn">Exportar CSV</button>
+      </div>
+    </header>
+
+    <section class="overview">
+      <div class="card">
+        <h3>Saldo atual</h3>
+        <div id="balance" class="amount">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <h3>Entradas</h3>
+        <div id="income" class="amount positive">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <h3>Saídas</h3>
+        <div id="expenses" class="amount negative">R$ 0,00</div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Nova transação</h2>
+        <form id="txForm">
+          <input type="text" id="desc" placeholder="Descrição (ex: supermercado)" required />
+          <div class="row">
+            <input type="number" step="0.01" id="amount" placeholder="Valor (use negativo para saída)" required />
+            <select id="category">
+              <option value="Outros">Outros</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Salário">Salário</option>
+              <option value="Moradia">Moradia</option>
+            </select>
+          </div>
+          <div class="row">
+            <button type="submit" class="btn">Adicionar</button>
+            <button type="button" id="addSample" class="btn ghost">Adicionar exemplo</button>
+          </div>
+        </form>
+
+        <div class="transactions" id="txList"></div>
+      </section>
+
+      <aside class="panel">
+        <h2>Visão rápida</h2>
+        <p>Filtre por categoria:</p>
+        <select id="filterCat">
+          <option value="Todas">Todas</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Salário">Salário</option>
+          <option value="Moradia">Moradia</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <div class="totais">
+          <h3>Total por categoria</h3>
+          <div id="categoryTotals">Nenhuma transação</div>
+        </div>
+      </aside>
+    </main>
+<head>
+
+    <footer>
+      Projeto de Planejamento Financeiro — Etapa 1
+    </footer>
+  </div>
+<!-- JavaScript será carregado por último -->
+  <script src="script.js" defer></script>
+</head>
+
+</body>
+</html>
